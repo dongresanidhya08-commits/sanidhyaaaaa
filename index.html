@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Will you go on a date with me?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <div class="card">
+      <div class="hearts" aria-hidden="true">
+        <span>❤</span><span>❤</span><span>❤</span>
+      </div>
+      <h1 class="title">Will you go on a date with me?</h1>
+      <p class="subtitle">I picked the stars and wrapped them in a little note just for you ✨</p>
+
+      <div id="initial-actions" class="actions">
+        <button id="yesBtn" class="btn btn-pink">Yes 💕</button>
+        <button id="noBtn" class="btn btn-gray">No 😢</button>
+      </div>
+
+      <div id="no-flow" class="hidden flow">
+        <p class="flow-text">Oh... that's okay. Are you sure? If you change your mind, you can still say yes.</p>
+        <button id="changeMindBtn" class="btn btn-pink">Actually... Yes ❤️</button>
+        <button id="finalNoBtn" class="btn btn-ghost">I'm sure</button>
+      </div>
+
+      <form id="yes-flow" class="hidden flow" onsubmit="return false;">
+        <label class="label">Where shall we go?</label>
+        <div class="options">
+          <label><input type="radio" name="place" value="Cafe" checked> Cafe</label>
+          <label><input type="radio" name="place" value="KFC"> KFC</label>
+          <label><input type="radio" name="place" value="Restaurant"> Restaurant</label>
+          <label><input type="radio" name="place" value="Domino's"> Domino's</label>
+          <label><input type="radio" name="place" value="Burger King"> Burger King</label>
+          <label><input type="radio" name="place" value="Momos"> Momos</label>
+          <label><input type="radio" name="place" value="Somewhere out"> Somewhere out</label>
+        </div>
+
+        <label class="label">Pick date & time</label>
+        <input id="datetime" type="datetime-local" required class="datetime">
+
+        <div class="actions">
+          <button id="confirmBtn" class="btn btn-pink" type="button">Confirm 💌</button>
+          <button id="backBtn" class="btn btn-ghost" type="button">Back</button>
+        </div>
+      </form>
+
+      <div id="result" class="hidden flow">
+        <h2 id="resultTitle"></h2>
+        <p id="resultText"></p>
+        <button id="restartBtn" class="btn btn-ghost">Send again</button>
+      </div>
+
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
