@@ -1,61 +1,270 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Will you go on a date with me?</title>
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date With Me 💙</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Poppins', sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#cce8ff,#e8f5ff,#ffffff);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 8s linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) rotate(0deg);}
+100%{transform:translateY(-120px) rotate(360deg);}
+}
+
+.card{
+width:92%;
+max-width:520px;
+background:rgba(255,255,255,.85);
+backdrop-filter:blur(15px);
+border-radius:30px;
+padding:35px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,100,255,.18);
+position:relative;
+}
+
+h1{
+font-size:30px;
+color:#2a65ff;
+margin-bottom:10px;
+}
+
+p{
+color:#4b4b4b;
+margin-bottom:25px;
+}
+
+.buttons{
+position:relative;
+height:90px;
+}
+
+button{
+border:none;
+padding:14px 28px;
+font-size:18px;
+border-radius:50px;
+cursor:pointer;
+transition:.3s;
+}
+
+#yesBtn{
+background:#4da3ff;
+color:white;
+box-shadow:0 10px 20px rgba(77,163,255,.4);
+}
+
+#yesBtn:hover{
+transform:scale(1.08);
+}
+
+#noBtn{
+background:#ffffff;
+color:#4da3ff;
+border:2px solid #4da3ff;
+position:absolute;
+left:60%;
+top:0;
+}
+
+.hidden{
+display:none;
+}
+
+.options{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+margin:20px 0;
+}
+
+.place{
+padding:15px;
+border-radius:15px;
+border:2px solid #9ed0ff;
+cursor:pointer;
+background:white;
+transition:.3s;
+}
+
+.place:hover,.place.active{
+background:#4da3ff;
+color:white;
+transform:translateY(-3px);
+}
+
+input{
+width:100%;
+padding:14px;
+border-radius:12px;
+border:2px solid #b7dbff;
+margin-top:12px;
+font-size:16px;
+}
+
+#confirmBtn{
+margin-top:20px;
+width:100%;
+background:#4da3ff;
+color:white;
+}
+
+#finalMessage{
+font-size:24px;
+color:#2a65ff;
+line-height:1.6;
+}
+</style>
 </head>
 <body>
-  <main class="container">
-    <div class="card">
-      <div class="hearts" aria-hidden="true">
-        <span>❤</span><span>❤</span><span>❤</span>
-      </div>
-      <h1 class="title">Will you go on a date with me?</h1>
-      <p class="subtitle">I picked the stars and wrapped them in a little note just for you ✨</p>
 
-      <div id="initial-actions" class="actions">
-        <button id="yesBtn" class="btn btn-pink">Yes 💕</button>
-        <button id="noBtn" class="btn btn-gray">No 😢</button>
-      </div>
+<div class="hearts" id="hearts"></div>
 
-      <div id="no-flow" class="hidden flow">
-        <p class="flow-text">Oh... that's okay. Are you sure? If you change your mind, you can still say yes.</p>
-        <button id="changeMindBtn" class="btn btn-pink">Actually... Yes ❤️</button>
-        <button id="finalNoBtn" class="btn btn-ghost">I'm sure</button>
-      </div>
+<div class="card">
 
-      <form id="yes-flow" class="hidden flow" onsubmit="return false;">
-        <label class="label">Where shall we go?</label>
-        <div class="options">
-          <label><input type="radio" name="place" value="Cafe" checked> Cafe</label>
-          <label><input type="radio" name="place" value="KFC"> KFC</label>
-          <label><input type="radio" name="place" value="Restaurant"> Restaurant</label>
-          <label><input type="radio" name="place" value="Domino's"> Domino's</label>
-          <label><input type="radio" name="place" value="Burger King"> Burger King</label>
-          <label><input type="radio" name="place" value="Momos"> Momos</label>
-          <label><input type="radio" name="place" value="Somewhere out"> Somewhere out</label>
-        </div>
+<div id="page1">
+<h1>💙 Will You Go on a Date With Me? 💙</h1>
+<p>I promise it'll be full of smiles, food and beautiful memories. ✨</p>
 
-        <label class="label">Pick date & time</label>
-        <input id="datetime" type="datetime-local" required class="datetime">
+<div class="buttons">
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No 🙈</button>
+</div>
+</div>
 
-        <div class="actions">
-          <button id="confirmBtn" class="btn btn-pink" type="button">Confirm 💌</button>
-          <button id="backBtn" class="btn btn-ghost" type="button">Back</button>
-        </div>
-      </form>
+<div id="page2" class="hidden">
+<h1>Yayyy! 🥹💙</h1>
+<p>Now choose our date plan.</p>
 
-      <div id="result" class="hidden flow">
-        <h2 id="resultTitle"></h2>
-        <p id="resultText"></p>
-        <button id="restartBtn" class="btn btn-ghost">Send again</button>
-      </div>
+<div class="options">
+<div class="place">☕ Cafe</div>
+<div class="place">🍗 KFC</div>
+<div class="place">🍽 Restaurant</div>
+<div class="place">🍕 Domino's</div>
+<div class="place">🍔 Burger King</div>
+<div class="place">🥟 Momos Date</div>
+<div class="place">🌆 Somewhere Out</div>
+</div>
 
-    </div>
-  </main>
-  <script src="script.js"></script>
+<input type="date" id="date">
+<input type="time" id="time">
+
+<button id="confirmBtn">Confirm Our Date 💙</button>
+</div>
+
+<div id="page3" class="hidden">
+<div id="finalMessage"></div>
+</div>
+
+</div>
+
+<script>
+// Floating Hearts
+const hearts=document.getElementById("hearts");
+setInterval(()=>{
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML=Math.random()>.5?"💙":"🤍";
+h.style.left=Math.random()*100+"%";
+h.style.fontSize=(16+Math.random()*20)+"px";
+h.style.animationDuration=(5+Math.random()*5)+"s";
+hearts.appendChild(h);
+setTimeout(()=>h.remove(),9000);
+},400);
+
+// No Button Escape
+const no=document.getElementById("noBtn");
+let count=0;
+
+function moveNo(){
+count++;
+
+if(count>=8){
+no.style.display="none";
+return;
+}
+
+const x=Math.random()*250-120;
+const y=Math.random()*120+10;
+
+no.style.transform=`translate(${x}px,${y}px)`;
+}
+
+no.addEventListener("mouseenter",moveNo);
+no.addEventListener("click",moveNo);
+
+// Yes
+document.getElementById("yesBtn").onclick=()=>{
+document.getElementById("page1").classList.add("hidden");
+document.getElementById("page2").classList.remove("hidden");
+};
+
+// Place Selection
+let selected="Cafe";
+document.querySelectorAll(".place").forEach((p,i)=>{
+if(i===0)p.classList.add("active");
+p.onclick=()=>{
+document.querySelectorAll(".place").forEach(x=>x.classList.remove("active"));
+p.classList.add("active");
+selected=p.innerText;
+};
+});
+
+// Confirm
+document.getElementById("confirmBtn").onclick=()=>{
+
+const d=document.getElementById("date").value;
+const t=document.getElementById("time").value;
+
+if(!d||!t){
+alert("Please choose date and time 💙");
+return;
+}
+
+document.getElementById("page2").classList.add("hidden");
+document.getElementById("page3").classList.remove("hidden");
+
+document.getElementById("finalMessage").innerHTML=`
+💙 It's a Date! 💙<br><br>
+Our plan:<br>
+<strong>${selected}</strong><br><br>
+📅 ${d}<br>
+⏰ ${t}<br><br>
+Can't wait to see you! 🥹✨
+`;
+};
+</script>
+
 </body>
 </html>
